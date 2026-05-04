@@ -4,7 +4,6 @@ on: #regras
   pull_request: #regras: quando for feito uma pull request
     branches:  #em qual branches?
       - develop
-      - main 
 
 jobs:  #trabalhos a serem executados
   test: #trabalho: tet
@@ -23,4 +22,25 @@ jobs:  #trabalhos a serem executados
 
       - name: Rodar os testes 
         run: npm test
+
+  build: 
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout do código
+        uses: action/Checkout@v4
+
+      - name: Instalar o Node
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 22
+
+      - name: Instalar dependências 
+        run: npm install
+
+      - name: Rodar os testes 
+        run: npm test
+
+      - name: rodar build
+        run: npm run build
 
