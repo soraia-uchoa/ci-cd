@@ -4,6 +4,7 @@ on: #regras
   pull_request: #regras: quando for feito uma pull request
     branches:  #em qual branches?
       - develop
+      - main 
 
 jobs:  #trabalhos a serem executados
   test: #trabalho: tet
