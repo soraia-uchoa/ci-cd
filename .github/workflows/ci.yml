@@ -1,0 +1,25 @@
+name: CI #nome da pipeline
+
+on: #regras 
+  pull_request: #regras: quando for feito uma pull request
+    branches:  #em qual branches?
+      - develop
+
+jobs:  #trabalhos a serem executados
+  test: #trabalho: tet
+    runs-on: ubuntu-latest #maquina linux Ubuntu
+    steps: #passo a serem executados
+      - name: Checkout do código
+        uses: action/Checkout@v4
+
+      - name: Instalar o Node
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 22
+
+      - name: Instalar dependências 
+        run: npm install
+
+      - name: Rodar os testes 
+        run: npm test
+
